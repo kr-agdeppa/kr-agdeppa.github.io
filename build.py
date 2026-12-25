@@ -46,7 +46,7 @@ def external(url):
 
 def validate(data):
     profile = data["profile"]
-    require(profile, "name role intro description study email")
+    require(profile, "name role intro description email")
     if not isinstance(profile.get("about"), list) or not profile["about"] or not all(
             isinstance(p, str) and p.strip() for p in profile["about"]):
         raise ValueError("Missing about paragraphs")
@@ -221,7 +221,7 @@ def home(data, featured, profiles):
     return Template(Path("layouts/home.html").read_text(encoding="utf8")).substitute(
         selected=selected,
         first=first, last=last, name=esc(profile["name"]), role=esc(profile["role"]),
-        intro=esc(profile["intro"]), cv=CV, profiles=profiles, study=esc(profile["study"]),
+        intro=esc(profile["intro"]), cv=CV, profiles=profiles,
         about="".join(map(paragraphs, profile["about"])), waves=Path("layouts/waves.svg").read_text(encoding="utf8"),
         matrix=matrix, experience="".join(map(job, sorted(jobs, key=lambda x: x.get("order", 0)))),
         education="".join(map(qualification, data["education"])),

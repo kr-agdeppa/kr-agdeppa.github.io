@@ -36,7 +36,7 @@ nav a:hover { text-decoration: underline; }
 .hero,.about-layout,.split,.feature,.projects { display: grid; align-items: center; gap: 8%; grid-template-columns: 1.4fr 1fr; }
 .hero { padding-block: clamp(4rem,7.5vw,7rem); }
 .portrait { aspect-ratio: 4/5; object-position: 50% center; }
-.label,.date {
+.label,.date,.matrix h3 {
   font: 600 .76rem/1.55 var(--sans);
   letter-spacing: .11em;
   text-transform: uppercase;
@@ -99,9 +99,10 @@ nav [aria-current],nav a:hover { text-decoration: underline; text-decoration-thi
 footer nav a:hover { color: inherit; }
 .button:focus-visible,.contact-link:focus-visible { outline-color: var(--ink); }
 .matrix { display: grid; gap: var(--gap); margin-top: 3rem; align-items: baseline; }
-.matrix h3 { font-size: 1.48rem; }
-.matrix ul,.timeline { list-style: none; padding: 0; margin: .8rem 0 0; }
-.timeline { margin: 2rem 0 0 .42rem; }
+.matrix h3 { padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
+.matrix ul { margin: .7rem 0 0; padding-left: 1.15em; }
+.matrix li::marker { color: var(--plum); font-size: .8em; }
+.timeline { list-style: none; padding: 0; margin: 2rem 0 0 .42rem; }
 .timeline li { border-left: 1px solid var(--line); position: relative; padding: 0 0 1.5rem 1.6rem; }
 .timeline li:last-child { border-color: transparent; padding-bottom: 0; }
 .timeline li::before {

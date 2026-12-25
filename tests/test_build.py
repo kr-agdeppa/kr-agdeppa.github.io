@@ -66,6 +66,7 @@ class Site(unittest.TestCase):
             ["Statistical Analysis", "Probability", "Exploratory Data Analysis", "Machine Learning"],
             ["Python", "SQL"], ["Power BI", "Metabase", "Tableau", "Google Sheets"],
             ["Git", "VS Code", "Codex", "Claude"]])
+        self.assertNotIn("Independent academic development", html)
         self.assertIn("<h2>Résumé</h2>", html)
         self.assertIn("→</span>", html)
         self.assertIn("Back to top ↑", html)

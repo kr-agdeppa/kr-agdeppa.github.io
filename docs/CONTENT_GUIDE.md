@@ -4,7 +4,7 @@ Edit UTF-8 JSON in `content/`. The examples below live only in this guide. Appen
 
 ## Profile and résumé
 
-`profile.json` is a single object. Edit the name, role, introduction, homepage description, About paragraphs, independent study, public email and HTTPS profile links there. Keep the first two social links in the desired hero order. The name splits before the surname. Keep the third-person About copy and distinguish independent study from awarded credentials.
+`profile.json` is a single object. Edit the name, role, introduction, homepage description, About paragraphs, public email and HTTPS profile links there. Keep the first two social links in the desired hero order. The name splits before the surname. Keep the About copy in third person.
 
 Every record except competencies needs a unique lowercase hyphenated ID. Use month precision YYYY-MM for résumé dates. Keep URLs absolute and HTTPS. Omit unknown optional fields. Array order controls education, credentials and competencies.
 
@@ -57,7 +57,70 @@ Use `projects.json` for both categories. The academic example shows all required
 
 Supply the referenced cover file or remove cover, alt and caption before building. Only published projects appear under /projects/. Featured projects also appear on the homepage, with the first in a wider layout. An optional integer order sorts ascending, default zero, with ties retaining file order.
 
-**Articles** go in `articles.json`. The required fields are id, slug, title, summary, date, category, content and published. Optional fields include modified, tags, order, the same cover and SEO fields, sections and blocks. Use YYYY-MM-DD. Reorder in the array or use order.
+## How to publish your first article
+
+**Research & Articles** appears automatically when at least one article has `"published": true` at build time. It links to the article directory. You author articles in [content/articles.json](../content/articles.json). There is no web editor or separate navigation setting.
+
+### 1. Open the repository
+
+Open the folder containing `build.py` in VS Code. In its PowerShell terminal, run `git status` and check the branch. While PR #12 is open, use `feature/portfolio-content-architecture` to preview this version. Once the feature is in `dev`, start new article branches from an updated `dev`. Use Python 3.10 or newer. If Windows uses the Python launcher, substitute `py -3` for `python` below.
+
+### 2. Write a draft
+
+Open `content/articles.json`. If it contains only `[]`, replace those two characters with the entire example below. If it already contains articles, keep the outer brackets and append just the new object between braces, separated from the previous object by a comma.
+
+```json
+[
+  {
+    "id": "note-weighted-means",
+    "slug": "weighted-means",
+    "title": "When should you weight an average?",
+    "summary": "How group size changes the average across two teams.",
+    "date": "2026-12-26",
+    "category": "Statistics",
+    "content": "Two teams average 10 and 20 minutes per task. Their simple average is 15 minutes.\n\nIf the first team completed nine tasks and the second completed one, the average across all ten tasks is (9 × 10 + 1 × 20) / 10 = 11 minutes.",
+    "published": false
+  }
+]
+```
+
+Replace all eight fields with your own values. Use a unique ID and a stable slug made from lowercase letters, numbers and hyphens. The slug becomes part of the link. The summary appears in the directory and above the article body. Write plain text, use `\n\n` between paragraphs and escape quotation marks inside text as `\"`. Use a real date in YYYY-MM-DD format. A future date does not schedule publication.
+
+Save as UTF-8. Keep private drafts outside Git. **This repository is public** and anyone can read committed drafts even when the website omits them.
+
+### 3. Preview locally
+
+Temporarily set `"published": true` on the article and save. Use the boolean without quotation marks. Run each command from the repository root and stop if any check fails.
+
+```powershell
+python -m json.tool content/articles.json
+python -m unittest discover -s tests -v
+python build.py
+python -m http.server 8000 --directory dist
+```
+
+Open [the homepage](http://localhost:8000/) and select **Research & Articles**. Check [the directory](http://localhost:8000/articles/) and open the title. The example leads to [the article](http://localhost:8000/articles/weighted-means/). Substitute your slug for `weighted-means`. Check both URLs in [the sitemap](http://localhost:8000/sitemap.xml). After edits, rerun `python build.py` in a second terminal and refresh the page. Press Ctrl+C in the server terminal to stop it.
+
+### 4. Publish or keep drafting
+
+For a draft, restore `"published": false`, save and rebuild. For publication, leave it true, remove any sample content and rerun the checks above. Review the diff and commit only the intended source files. For a text-only article on your working branch, run the following.
+
+```powershell
+git diff -- content/articles.json
+git add content/articles.json
+git commit -m "Publish weighted means article"
+git push -u origin HEAD
+```
+
+Use a commit message matching your article. Include any new image files if needed. Pushing to an existing PR branch updates that PR. Otherwise open a pull request into `dev`. The normal release goes from `dev` to `main`. After the **Deploy static content to Pages** workflow succeeds on `main`, visit the [live homepage](https://kr-agdeppa.github.io/) and follow the new link. Do not commit `dist/`.
+
+### 5. Update or unpublish
+
+Edit the same record to preserve its URL. Optionally add `modified` on or after the publication date. To withdraw it, set `published` to false and repeat the build and release steps. With zero published articles, the directory and navigation link disappear. If the tab is missing locally, check the flag, branch and build output, then confirm the server is serving `dist/`.
+
+## Optional article fields
+
+Add `modified`, `tags`, `order`, cover and SEO fields, sections or blocks to the same object as needed. Reorder articles in the array or use a lower integer order to list an article earlier. This example shows a single object inside the array.
 
 ```json
 {
@@ -73,8 +136,6 @@ Supply the referenced cover file or remove cover, alt and caption before buildin
 ```
 
 **Case studies** use the optional sections object in reading order. Supported headings are Executive Overview, Problem Statement, Data Sources and Assumptions, Research Objectives, Methodology, Mathematical or Statistical Framework, System Architecture, Implementation, Results and Evaluation, Individual Contributions, Limitations, Future Improvements, References and Supporting Resources. Blank sections disappear. Use plain text with double newlines between paragraphs. Markup is escaped. Optional blocks follow the sections. Each needs a caption and one of code, Unicode formula or a rectangular table of strings with a header row. Use a cover with a caption for a figure.
-
-**Publishing** requires the boolean true for published. The first published article creates /articles/, its navigation link and /articles/your-slug/. Set published to false to remove a page at the next build. Drafts still need valid fields. Rebuild and check sitemap.xml, the directory and the direct URL before deployment. Removing a published route breaks inbound links. Keep confidential drafts and assets outside this public repository.
 
 **Images and SEO** use local paths under images/ without a leading slash. Prefer optimized 3:2 WebP covers around 1000 pixels wide with accurate alt text. JPG and PNG are also supported. Use an approximately 1200 × 630 social image or leave social out for images/share.jpg. The build creates canonical links, social tags, structured data, robots.txt and the sitemap. Give every page a distinct title and description. Check the homepage title and share graphic when changing the profile.
 
