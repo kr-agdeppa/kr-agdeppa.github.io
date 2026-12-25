@@ -123,3 +123,5 @@ footer nav a:hover { color: inherit; }
 .reading figcaption { font-size: 1rem; }
 @media (min-width: 36rem) { .matrix { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (min-width: 64rem) { .matrix { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+.reading th,.reading td { text-align: left; padding: .5rem 1rem; border-bottom: 1px solid var(--line); }
+.reading caption { text-align: left; color: var(--plum); }

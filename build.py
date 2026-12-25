@@ -52,11 +52,12 @@ def validate(data):
         raise ValueError("Missing about paragraphs")
     if not re.fullmatch(r"[\w.+-]+@[\w.-]+", profile["email"]):
         raise ValueError("Invalid email")
+    require(profile["profiles"], "GitHub LinkedIn")
     for url in profile["profiles"].values():
         external(url)
     ids = set("top main hero name about about-title ink gold services portfolio contact".split())
+    slugs = set()
     for group, fields in FIELDS.items():
-        slugs = set()
         for row in data[group]:
             require(row, fields)
             for key, used in (("id", ids), ("slug", slugs)):
@@ -158,6 +159,33 @@ def card(row, group="projects", feature=False, lazy=True):
             f'{paragraphs(row["summary"])}</div></article>')
 
 
+def blocks(row):
+    html = ""
+    for block in row.get("blocks", []):
+        require(block, "caption")
+        caption = esc(block["caption"])
+        if "code" in block:
+            require(block, "code")
+            body = f'<pre tabindex="0"><code>{esc(block["code"])}</code></pre>'
+        elif "formula" in block:
+            require(block, "formula")
+            body = f'<p>{esc(block["formula"])}</p>'
+        elif "table" in block:
+            rows = block["table"]
+            if not isinstance(rows, list) or len(rows) < 2 or not all(
+                    isinstance(r, list) and r and len(r) == len(rows[0]) for r in rows):
+                raise ValueError("Expected table headers and matching rows")
+            headers = "".join(f'<th scope="col">{esc(cell)}</th>' for cell in rows[0])
+            cells = "".join("<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in r) + "</tr>" for r in rows[1:])
+            body = f'<table tabindex="0"><caption>{caption}</caption><thead><tr>{headers}</tr></thead><tbody>{cells}</tbody></table>'
+            html += body
+            continue
+        else:
+            raise ValueError("Expected code, formula or table")
+        html += f'<figure>{body}<figcaption>{caption}</figcaption></figure>'
+    return html
+
+
 def detail(row, group, heading):
     links = "".join(f'<p><a href="{external(row[k])}">{name}</a></p>'
                     for k, name in (("repository", "View repository"), ("demo", "Explore dashboard")) if k in row)
@@ -165,10 +193,13 @@ def detail(row, group, heading):
                        (("date", "Published"), ("modified", "Updated")) if row.get(k))
     sections = "".join(f'<h2>{esc(k)}</h2>{paragraphs(v)}'
                        for k, v in row.get("sections", {}).items() if v.strip())
+    image = cover(row, False)
+    if image and row.get("caption"):
+        image = f'<figure>{image}<figcaption>{esc(row["caption"])}</figcaption></figure>'
     return (f'<article class="wrap reading"><a class="text-link" href="/{group}/">← {esc(heading)}</a>'
             f'<h1>{esc(row["title"])}</h1>{label(row)}{dates}<p class="intro">{esc(row["summary"])}</p>'
-            f'{cover(row, False)}{paragraphs(row["content" if group == "articles" else "description"])}'
-            f'{sections}{links}</article>')
+            f'{image}{paragraphs(row["content" if group == "articles" else "description"])}'
+            f'{sections}{blocks(row)}{links}</article>')
 
 
 def home(data, featured, profiles):
@@ -238,7 +269,7 @@ def build(data, out=Path("dist")):
             email=esc(profile["email"]), profiles="".join(profiles))
 
     featured = [r for r in groups.get("projects", []) if r["featured"]]
-    page("/", name + " | " + profile["role"].replace("Business Intelligence", "BI"), profile["description"],
+    page("/", "KRA | " + profile["role"], profile["description"],
          home(data, featured, "".join(profiles[:2])), {"@type": "ProfilePage", "mainEntity": person})
     for group, rows in groups.items():
         path = f"/{group}/"
