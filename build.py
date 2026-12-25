@@ -218,11 +218,11 @@ def home(data, featured, profiles):
                 f'{card(featured[0], feature=True)}{grid}</div></section>')
     jobs = sorted(data["experience"], key=lambda x: x["start"], reverse=True)
     selected = '<a class="text-link" href="#portfolio">Selected work ↓</a>' if featured else ""
-    return Template(Path("layouts/home.html").read_text()).substitute(
+    return Template(Path("layouts/home.html").read_text(encoding="utf8")).substitute(
         selected=selected,
         first=first, last=last, name=esc(profile["name"]), role=esc(profile["role"]),
         intro=esc(profile["intro"]), cv=CV, profiles=profiles, study=esc(profile["study"]),
-        about="".join(map(paragraphs, profile["about"])), waves=Path("layouts/waves.svg").read_text(),
+        about="".join(map(paragraphs, profile["about"])), waves=Path("layouts/waves.svg").read_text(encoding="utf8"),
         matrix=matrix, experience="".join(map(job, sorted(jobs, key=lambda x: x.get("order", 0)))),
         education="".join(map(qualification, data["education"])),
         credentials="".join(map(qualification, data["credentials"])), work=work)
@@ -234,7 +234,7 @@ def build(data, out=Path("dist")):
     name = profile["name"]
     person = {"@type": "Person", "name": name, "sameAs": list(profile["profiles"].values())}
     profiles = [f'<a href="{external(v)}">{esc(k)}</a>' for k, v in profile["profiles"].items()]
-    layout = Template(Path("layouts/page.html").read_text())
+    layout = Template(Path("layouts/page.html").read_text(encoding="utf8"))
     files = {"images/xing.png", "apple-touch-icon.png", "images/share.jpg", "images/kristian-agdeppa.webp",
              "css/portfolio.css", "js/portfolio.js", CV[1:]}
     pages = {}
@@ -313,8 +313,8 @@ def build(data, out=Path("dist")):
         target = out / (path[1:] + "index.html" if path.endswith("/") else "404.html")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf8")
-    (out / "sitemap.xml").write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    (out / "sitemap.xml").write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf8")
 
 
 if __name__ == "__main__":

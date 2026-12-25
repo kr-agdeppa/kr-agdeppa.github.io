@@ -18,14 +18,14 @@ class Site(unittest.TestCase):
 
     def render(self):
         build(self.data, self.out)
-        return (self.out / "index.html").read_text()
+        return (self.out / "index.html").read_text(encoding="utf8")
 
     def test_links_and_metadata(self):
         self.render()
         urls = set()
         titles, descriptions = set(), set()
         for page in self.out.rglob("*.html"):
-            source = page.read_text()
+            source = page.read_text(encoding="utf8")
             path = "/" + str(page.relative_to(self.out)).removesuffix("index.html")
             schema = json.loads(re.search(r'ld\+json">(.*?)</script>', source)[1])
             self.assertEqual(schema["url"], BASE + path)
@@ -46,14 +46,14 @@ class Site(unittest.TestCase):
                     file /= "index.html"
                 self.assertTrue(file.is_file(), (path, ref))
                 if target.fragment:
-                    self.assertIn(f'id="{target.fragment}"', file.read_text())
+                    self.assertIn(f'id="{target.fragment}"', file.read_text(encoding="utf8"))
             image = re.search('property="og:image" content="([^"]+)"', source)[1]
             self.assertTrue(image.startswith(BASE + "/"))
             self.assertTrue((self.out / image[len(BASE)+1:]).is_file())
         self.assertEqual(len(titles), len(urls))
         self.assertEqual(len(descriptions), len(urls))
         self.assertEqual(urls, {loc.text for loc in ElementTree.parse(self.out / "sitemap.xml").iterfind(".//{*}loc")})
-        self.assertIn(BASE + "/sitemap.xml", (self.out / "robots.txt").read_text())
+        self.assertIn(BASE + "/sitemap.xml", (self.out / "robots.txt").read_text(encoding="utf8"))
         self.assertEqual((self.out / CV[1:]).read_bytes(), Path(CV[1:]).read_bytes())
 
     def test_profile(self):
@@ -66,8 +66,11 @@ class Site(unittest.TestCase):
             ["Statistical Analysis", "Probability", "Exploratory Data Analysis", "Machine Learning"],
             ["Python", "SQL"], ["Power BI", "Metabase", "Tableau", "Google Sheets"],
             ["Git", "VS Code", "Codex", "Claude"]])
+        self.assertIn("<h2>Résumé</h2>", html)
+        self.assertIn("→</span>", html)
+        self.assertIn("Back to top ↑", html)
         self.assertNotIn("skills-track", html)
-        self.assertNotIn("scrollSkills", (self.out / "js/portfolio.js").read_text())
+        self.assertNotIn("scrollSkills", (self.out / "js/portfolio.js").read_text(encoding="utf8"))
         self.assertEqual(html.count("15+"), 1)
         self.assertIn("collectively resulting in 20%", html)
         self.assertIn("October 2025", html)
@@ -94,19 +97,19 @@ class Site(unittest.TestCase):
         self.data["projects"].append(project)
         html = self.render()
         self.assertIn("/articles/", html)
-        self.assertIn("/projects/minimal/", (self.out / "projects/index.html").read_text())
-        detail = (self.out / "projects/minimal/index.html").read_text()
+        self.assertIn("/projects/minimal/", (self.out / "projects/index.html").read_text(encoding="utf8"))
+        detail = (self.out / "projects/minimal/index.html").read_text(encoding="utf8")
         self.assertIn("Methodology", detail)
         for item in ("<img", "View repository", "Explore dashboard", "Results and Evaluation"):
             self.assertNotIn(item, detail)
-        self.assertNotIn("<script>alert", (self.out / "articles/first/index.html").read_text())
+        self.assertNotIn("<script>alert", (self.out / "articles/first/index.html").read_text(encoding="utf8"))
         article["published"] = project["published"] = False
         self.render()
         self.assertFalse((self.out / "articles").exists())
         self.assertFalse((self.out / "projects/minimal").exists())
         for file in [*self.out.rglob("*.html"), self.out / "sitemap.xml"]:
-            self.assertNotIn("/articles/", file.read_text())
-            self.assertNotIn("/projects/minimal/", file.read_text())
+            self.assertNotIn("/articles/", file.read_text(encoding="utf8"))
+            self.assertNotIn("/projects/minimal/", file.read_text(encoding="utf8"))
 
     def test_draft_assets_and_empty_directory(self):
         self.data["projects"] = [dict(self.data["projects"][0], published=False)]
