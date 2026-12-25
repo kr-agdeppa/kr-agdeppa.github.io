@@ -196,7 +196,7 @@ def detail(row, group, heading):
     image = cover(row, False)
     if image and row.get("caption"):
         image = f'<figure>{image}<figcaption>{esc(row["caption"])}</figcaption></figure>'
-    return (f'<article class="wrap reading"><a class="text-link" href="/{group}/">← {esc(heading)}</a>'
+    return (f'<article class="wrap reading"><a class="text-link" href="/{group}/">Back to {esc(heading)}</a>'
             f'<h1>{esc(row["title"])}</h1>{label(row)}{dates}<p class="intro">{esc(row["summary"])}</p>'
             f'{image}{paragraphs(row["content" if group == "articles" else "description"])}'
             f'{sections}{blocks(row)}{links}</article>')
@@ -214,10 +214,10 @@ def home(data, featured, profiles):
         rest = "".join(card(row) for row in featured[1:])
         grid = f'<div class="projects">{rest}</div>' if rest else ""
         work = ('<section id="portfolio" class="work"><div class="wrap"><h2>Selected work</h2>'
-                '<a class="text-link" href="/projects/">All projects →</a>'
+                '<a class="text-link" href="/projects/">All projects</a>'
                 f'{card(featured[0], feature=True)}{grid}</div></section>')
     jobs = sorted(data["experience"], key=lambda x: x["start"], reverse=True)
-    selected = '<a class="text-link" href="#portfolio">Selected work ↓</a>' if featured else ""
+    selected = '<a class="text-link" href="#portfolio">Selected work</a>' if featured else ""
     return Template(Path("layouts/home.html").read_text(encoding="utf8")).substitute(
         selected=selected,
         first=first, last=last, name=esc(profile["name"]), role=esc(profile["role"]),
@@ -233,9 +233,15 @@ def build(data, out=Path("dist")):
     profile = data["profile"]
     name = profile["name"]
     person = {"@type": "Person", "name": name, "sameAs": list(profile["profiles"].values())}
-    profiles = [f'<a href="{external(v)}">{esc(k)}</a>' for k, v in profile["profiles"].items()]
+    profiles = []
+    for label, url in profile["profiles"].items():
+        if label in ("GitHub", "LinkedIn"):
+            icon = Path(f"layouts/{label.lower()}.svg").read_text(encoding="utf8")
+            profiles.append(f'<a class="social-icon" href="{external(url)}" aria-label="{label}">{icon}</a>')
+        else:
+            profiles.append(f'<a href="{external(url)}">{esc(label)}</a>')
     layout = Template(Path("layouts/page.html").read_text(encoding="utf8"))
-    files = {"images/xing.png", "apple-touch-icon.png", "images/share.jpg", "images/kristian-agdeppa.webp",
+    files = {"images/bootstrap-icons-license.txt", "images/xing.png", "apple-touch-icon.png", "images/share.jpg", "images/kristian-agdeppa.webp",
              "css/portfolio.css", "js/portfolio.js", CV[1:]}
     pages = {}
     nav = {"/": "Home", "/#about": "About"}

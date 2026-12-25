@@ -30,6 +30,7 @@ class Site(unittest.TestCase):
             schema = json.loads(re.search(r'ld\+json">(.*?)</script>', source)[1])
             self.assertEqual(schema["url"], BASE + path)
             self.assertEqual(source.count("<h1"), 1)
+            self.assertNotRegex(source, '<a class="(?:button|text-link)"[^>]*>[^<]*[←↑→↓]')
             if path == "/404.html":
                 self.assertIn("noindex", source)
             else:
@@ -68,8 +69,10 @@ class Site(unittest.TestCase):
             ["Git", "VS Code", "Codex", "Claude"]])
         self.assertNotIn("Independent academic development", html)
         self.assertIn("<h2>Résumé</h2>", html)
-        self.assertIn("→</span>", html)
-        self.assertIn("Back to top ↑", html)
+        self.assertIn("Back to top</a>", html)
+        for label in ("GitHub", "LinkedIn"):
+            url = self.data["profile"]["profiles"][label]
+            self.assertEqual(html.count(f'href="{url}" aria-label="{label}"><svg'), 2)
         self.assertNotIn("skills-track", html)
         self.assertNotIn("scrollSkills", (self.out / "js/portfolio.js").read_text(encoding="utf8"))
         self.assertEqual(html.count("15+"), 1)

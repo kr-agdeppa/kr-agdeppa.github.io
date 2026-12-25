@@ -2,6 +2,8 @@
 
 The site ships rendered HTML, one stylesheet and a small script for the original waves and entrance effects. Python 3.10+ builds the site with its standard library. No package install is needed for production.
 
+New to this structure? Start with [Editing the portfolio if you know HTML, CSS and JavaScript](docs/EDITING.md).
+
 ## Local development
 
 Run from the repository root.

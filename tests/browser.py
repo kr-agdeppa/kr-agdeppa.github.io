@@ -58,6 +58,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Pages, directory=str(root))) 
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, width)
                 assert page.locator("header nav a").first.is_visible()
                 if route == "/":
+                    assert page.locator(".matrix h3,.entry").evaluate_all(
+                        "els => els.every(e => getComputedStyle(e).borderBlockWidth === '0px')")
                     cols = page.locator(".matrix").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
                     assert cols == (4 if width >= 1024 else 2 if width >= 576 else 1)
                     if js:

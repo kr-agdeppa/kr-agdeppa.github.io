@@ -31,7 +31,6 @@ nav a { color: inherit; }
 nav a:hover { text-decoration: underline; }
 .contact-link,.button { border: 1px solid; padding: .72rem 1.2rem; }
 .button,.contact-link:hover { background: var(--plum); color: white; border-color: var(--plum); text-decoration: none; }
-.button span { margin-left: 1.4rem; }
 .button:hover { background: var(--ink); }
 .hero,.about-layout,.split,.feature,.projects { display: grid; align-items: center; gap: 8%; grid-template-columns: 1.4fr 1fr; }
 .hero { padding-block: clamp(4rem,7.5vw,7rem); }
@@ -46,13 +45,15 @@ nav a:hover { text-decoration: underline; }
 .intro { font-size: clamp(1.28rem,1.85vw,1.6rem); line-height: 1.45; max-width: 43ch; margin: 1.6rem 0 2rem; }
 .profiles { margin-top: 2rem; font-size: .9rem; gap: 1.5rem; }
 .profiles a { color: inherit; }
+.social-icon svg { display: block; margin: .35rem; }
+.social-icon:hover svg { transform: scale(1.1); }
 .section,.work .wrap,footer { padding-block: clamp(3.5rem,6vw,6rem); border-top: 1px solid var(--line); }
 .about-layout { grid-template-columns: 1fr 1fr; }
 .waves { display: block; width: 100%; fill: none; stroke-width: 1.1; }
 .waves g { stroke-opacity: .55; }
 .waves g + g { stroke-opacity: .43; }
 .split { grid-template-columns: 1fr 2fr; align-items: start; }
-.entry { padding-top: 1.5rem; border-top: 1px solid var(--line); margin-top: 1.2rem; }
+.entry { margin-top: 1.2rem; }
 .entry b { font-weight: normal; font-style: italic; color: var(--plum); }
 .education { margin-top: 3rem; }
 .feature { grid-template-columns: 1.15fr 1fr; gap: 5%; }
@@ -99,7 +100,6 @@ nav [aria-current],nav a:hover { text-decoration: underline; text-decoration-thi
 footer nav a:hover { color: inherit; }
 .button:focus-visible,.contact-link:focus-visible { outline-color: var(--ink); }
 .matrix { display: grid; gap: var(--gap); margin-top: 3rem; align-items: baseline; }
-.matrix h3 { padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
 .matrix ul { margin: .7rem 0 0; padding-left: 1.15em; }
 .matrix li::marker { color: var(--plum); font-size: .8em; }
 .timeline { list-style: none; padding: 0; margin: 2rem 0 0 .42rem; }
