@@ -34,16 +34,5 @@ function drawWaves() {
   }
 }
 
-function scrollSkills(skills) {
-  const list = skills.querySelector(".skills-list");
-  const copy = list.cloneNode(true);
-  copy.setAttribute("aria-hidden", "true");
-  copy.removeAttribute("aria-labelledby");
-  list.after(copy);
-
-  skills.classList.add("is-ready");
-}
-
-scrollSkills(document.querySelector(".skills"));
 revealSections();
 drawWaves();

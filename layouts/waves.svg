@@ -1,0 +1,24 @@
+        <svg class="waves" viewBox="0 0 540 320" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ink">
+              <stop stop-color="#632451" stop-opacity="0"/>
+              <stop offset=".17" stop-color="#632451"/>
+              <stop offset=".83" stop-color="#632451"/>
+              <stop offset="1" stop-color="#632451" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="gold">
+              <stop stop-color="#a26a27" stop-opacity="0"/>
+              <stop offset=".2" stop-color="#a26a27"/>
+              <stop offset=".8" stop-color="#a26a27"/>
+              <stop offset="1" stop-color="#a26a27" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#ink)">
+            <path d="M0 180 C120 -90 170 390 300 195 S450 20 540 160"/>
+            <path d="M0 220 C120 210 170 40 300 165 S450 330 540 115"/>
+          </g>
+          <g stroke="url(#gold)">
+            <path d="M0 135 C120 360 190 -80 300 130 S450 230 540 185"/>
+            <path d="M0 160 C120 20 190 340 300 170 S450 90 540 225"/>
+          </g>
+        </svg>
