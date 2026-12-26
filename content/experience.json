@@ -4,7 +4,7 @@
     "position": "Data Analyst",
     "employer": "AIBI Global",
     "start": "2025-10",
-    "description": "Developed and supported 15+ business intelligence dashboards for AI-enabled analytics products, covering trading performance, trading behavior, profitability, platform abuse detection, and trading operations. Conducted comprehensive quality assurance tests to ensure client-ready products and standardized technical documentation through the development of SOPs and Wiki pages."
+    "description": "Developed and supported **15+ business intelligence dashboards** for AI-enabled analytics products. The dashboards help trading teams monitor profitability, analyze trading behavior and detect potential platform abuse. Tested dashboards before client delivery and standardized documentation through operating procedures and wiki pages."
   },
   {
     "id": "greenergy",
@@ -12,6 +12,6 @@
     "employer": "Greenergy Development Corp.",
     "start": "2024-07",
     "end": "2025-07",
-    "description": "Pioneered the automation of six ISO-related procedures across the Finance and Procurement departments, improving workflow and operational efficiency. The initiative laid the foundation for a subsequent data visualization project, collectively resulting in 20% faster completion of deliverables, enhanced monitoring, and improved deliverable management."
+    "description": "Automated **6 ISO-related procedures** across Finance and Procurement and built dashboards to monitor departmental targets. Together, these initiatives led to **20% faster completion of deliverables**."
   }
 ]

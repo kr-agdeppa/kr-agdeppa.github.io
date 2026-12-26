@@ -15,6 +15,7 @@
   },
   {
     "id": "reit",
+    "order": -1,
     "slug": "philippine-reit-dashboard",
     "title": "Philippine REIT Dashboard",
     "category": "Personal",

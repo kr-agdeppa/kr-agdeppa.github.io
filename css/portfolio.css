@@ -111,6 +111,7 @@ footer nav a:hover { color: inherit; }
 }
 .timeline li.current::before { background: var(--plum); }
 .date { margin: 0 0 .5rem; }
+.timeline strong { color: var(--plum); }
 .timeline h4 + p { color: var(--plum); font-style: italic; margin: .35rem 0; }
 .work h2 + a { margin-bottom: 2rem; }
 .directory,.reading { padding-block: clamp(3rem,6vw,6rem); }

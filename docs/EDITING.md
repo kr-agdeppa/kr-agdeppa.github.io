@@ -75,15 +75,15 @@ Only the link contents changed. For example, the CV button now reads as follows.
 
 Keep `href` intact when renaming a link. The old arrow span was removed along with its unused CSS margin.
 
-### Replace GitHub and LinkedIn text with icons
+### Replace GitHub, LinkedIn and Kaggle text with icons
 
-In `build.py`, find the loop over `profile["profiles"].items()`. It reads the existing HTTPS URLs, inserts [github.svg](../layouts/github.svg) and [linkedin.svg](../layouts/linkedin.svg) inside the corresponding links and preserves each platform name as an accessible label. The SVGs inherit the text color, so the same icons work on the light homepage and dark footer.
+In `build.py`, find the loop over `profile["profiles"].items()`. It reads the existing HTTPS URLs, inserts [github.svg](../layouts/github.svg), [linkedin.svg](../layouts/linkedin.svg) and [kaggle.svg](../layouts/kaggle.svg) inside the corresponding links and preserves each platform name as an accessible label. The SVGs inherit the text color, so the same icons work on the light homepage and dark footer.
 
-- Change a destination in `content/profile.json`. Keep the keys GitHub and LinkedIn. The first two profiles appear in the hero and all profiles appear in the footer.
+- Change a destination in `content/profile.json`. Keep the keys GitHub, LinkedIn and Kaggle. The first two profiles appear in the hero and all profiles appear in the footer.
 - Change the icon size using width and height in the SVG files. Adjust spacing with `.social-icon svg` in CSS.
-- Other profiles, including Kaggle, keep their text labels. Adding a new icon requires a trusted SVG and an explicit entry in the icon selection in `build.py`.
+- Other profiles keep their text labels. Adding a new icon requires a trusted SVG and an explicit entry in the icon selection in `build.py`.
 
-The two local assets come from Bootstrap Icons 1.11.3 under the [MIT license](../images/bootstrap-icons-license.txt). The site loads no icon library or external font.
+The GitHub and LinkedIn icons come from Bootstrap Icons 1.11.3 under the [MIT license](../images/bootstrap-icons-license.txt). The site loads no icon library or external font.
 
 ## 4. Preview changes on Windows
 

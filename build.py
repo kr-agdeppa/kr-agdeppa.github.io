@@ -121,9 +121,10 @@ def stamp(value):
 def job(row):
     current = "" if row.get("end") else ' class="current"'
     end = stamp(row["end"]) if not current else "Present"
+    description = re.sub(r"\*\*([^*<\n]+)\*\*", r"<strong>\1</strong>", paragraphs(row["description"]))
     return (f'<li{current}><p class="date">{stamp(row["start"])} – {end}</p>'
             f'<h4>{esc(row["position"])}</h4><p>{esc(row["employer"])}</p>'
-            f'{paragraphs(row["description"])}</li>')
+            f'{description}</li>')
 
 
 def qualification(row):
@@ -154,9 +155,12 @@ def label(row):
 def card(row, group="projects", feature=False, lazy=True):
     kind = "feature" if feature and row.get("cover") else "project"
     heading = "h3" if group == "projects" else "h2"
+    demo = ""
+    if feature and row.get("demo"):
+        demo = f'<a class="text-link" href="{external(row["demo"])}">Open live demo</a>'
     return (f'<article class="{kind}" id="{row["id"]}">{cover(row, lazy)}<div>{label(row)}'
             f'<{heading}><a href="/{group}/{row["slug"]}/">{esc(row["title"])}</a></{heading}>'
-            f'{paragraphs(row["summary"])}</div></article>')
+            f'{paragraphs(row["summary"])}{demo}</div></article>')
 
 
 def blocks(row):
@@ -235,7 +239,7 @@ def build(data, out=Path("dist")):
     person = {"@type": "Person", "name": name, "sameAs": list(profile["profiles"].values())}
     profiles = []
     for label, url in profile["profiles"].items():
-        if label in ("GitHub", "LinkedIn"):
+        if label in ("GitHub", "LinkedIn", "Kaggle"):
             icon = Path(f"layouts/{label.lower()}.svg").read_text(encoding="utf8")
             profiles.append(f'<a class="social-icon" href="{external(url)}" aria-label="{label}">{icon}</a>')
         else:

@@ -14,6 +14,8 @@ Every record except competencies needs a unique lowercase hyphenated ID. Use mon
 {"id":"example-role","position":"Example position","employer":"Example organization","start":"2020-03","end":"2022-04","description":"Describe a verified result and its scope.","order":1}
 ```
 
+Wrap a verified figure and its unit in double asterisks within the job description, for example `Automated **6 ISO-related procedures**.` Only experience descriptions support this emphasis. The renderer escapes HTML. Keep the context of combined outcomes in the same paragraph.
+
 **Education** goes in `education.json`. Only id, qualification and institution are required. Distinction, dates and verification are optional.
 
 ```json
@@ -55,7 +57,7 @@ Use `projects.json` for both categories. The academic example shows all required
 ]
 ```
 
-Supply the referenced cover file or remove cover, alt and caption before building. Only published projects appear under /projects/. Featured projects also appear on the homepage, with the first in a wider layout. An optional integer order sorts ascending, default zero, with ties retaining file order.
+Supply the referenced cover file or remove cover, alt and caption before building. Only published projects appear under /projects/. Featured projects also appear on the homepage, with the first in a wider layout. An optional integer order sorts ascending, default zero, with ties retaining file order. The Philippine REIT Dashboard leads Selected Work because it has `"order": -1`. A demo URL on the lead project adds a direct link from the homepage. Update the lead project test if you change this choice.
 
 ## How to publish your first article
 

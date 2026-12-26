@@ -70,17 +70,29 @@ class Site(unittest.TestCase):
         self.assertNotIn("Independent academic development", html)
         self.assertIn("<h2>Résumé</h2>", html)
         self.assertIn("Back to top</a>", html)
-        for label in ("GitHub", "LinkedIn"):
+        for label in ("GitHub", "LinkedIn", "Kaggle"):
             url = self.data["profile"]["profiles"][label]
-            self.assertEqual(html.count(f'href="{url}" aria-label="{label}"><svg'), 2)
+            self.assertEqual(html.count(f'href="{url}" aria-label="{label}"><svg'), 1 if label == "Kaggle" else 2)
         self.assertNotIn("skills-track", html)
         self.assertNotIn("scrollSkills", (self.out / "js/portfolio.js").read_text(encoding="utf8"))
         self.assertEqual(html.count("15+"), 1)
-        self.assertIn("collectively resulting in 20%", html)
+        for result in ("15+ business intelligence dashboards", "6 ISO-related procedures",
+                       "20% faster completion of deliverables"):
+            self.assertIn(f"<strong>{result}</strong>", html)
+        self.assertIn("Together, these initiatives led to <strong>20%", html)
+        reit = next(row for row in self.data["projects"] if row["id"] == "reit")
+        self.assertIn('<article class="feature" id="reit">', html)
+        self.assertIn(f'href="{reit["demo"]}"', html)
         self.assertIn("October 2025", html)
         self.assertIn("July 2024", html)
         self.assertIn("July 2025", html)
         self.assertLess(html.index("AIBI Global"), html.index("Greenergy Development Corp."))
+
+    def test_experience_text_is_escaped(self):
+        self.data["experience"][0]["description"] = "**5 < 10** <script>alert(1)</script>"
+        html = self.render()
+        self.assertIn("<strong>5 &lt; 10</strong>", html)
+        self.assertNotIn("<script>alert", html)
 
     def test_growth(self):
         self.data["experience"].append(dict(id="later", start="2030-03", position="Later role",
