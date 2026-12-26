@@ -76,9 +76,9 @@ class Site(unittest.TestCase):
         self.assertNotIn("skills-track", html)
         self.assertNotIn("scrollSkills", (self.out / "js/portfolio.js").read_text(encoding="utf8"))
         self.assertEqual(html.count("15+"), 1)
-        for value, label in (("15+", "business intelligence dashboards"),
+        for value, label in (("15+", "Business intelligence dashboards"),
                              ("6", "ISO-related procedures automated"),
-                             ("20%", "faster completion of deliverables")):
+                             ("20%", "Faster completion of deliverables")):
             self.assertIn(f"<dt>{value}</dt><dd>{label}</dd>", html)
         for job in self.data["experience"]:
             if job.get("metrics"):

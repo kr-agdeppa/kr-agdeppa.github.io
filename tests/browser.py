@@ -62,6 +62,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Pages, directory=str(root))) 
                         "els => els.every(e => getComputedStyle(e).borderBlockWidth === '0px')")
                     assert page.locator(".metrics dt").evaluate_all(
                         "els => els.every(e => e.getBoundingClientRect().bottom <= e.nextElementSibling.getBoundingClientRect().top)")
+                    for metrics in page.locator(".metrics:has(> div:nth-child(2))").all():
+                        first, second = metrics.locator("dt").evaluate_all(
+                            "els => els.slice(0, 2).map(e => e.getBoundingClientRect())")
+                        assert (first["top"] == second["top"]) == (width >= 768)
+                        assert abs(first["width"] - second["width"]) < 1
                     cols = page.locator(".matrix").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
                     assert cols == (4 if width >= 1024 else 2 if width >= 576 else 1)
                     if js:

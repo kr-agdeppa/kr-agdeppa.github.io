@@ -35,7 +35,7 @@ nav a:hover { text-decoration: underline; }
 .hero,.about-layout,.split,.feature,.projects { display: grid; align-items: center; gap: 8%; grid-template-columns: 1.4fr 1fr; }
 .hero { padding-block: clamp(4rem,7.5vw,7rem); }
 .portrait { aspect-ratio: 4/5; object-position: 50% center; }
-.label,.date,.matrix h3 {
+.label,.matrix h3 {
   font: 600 .76rem/1.55 var(--sans);
   letter-spacing: .11em;
   text-transform: uppercase;
@@ -110,11 +110,17 @@ footer nav a:hover { color: inherit; }
   width: .55rem; height: .55rem; background: var(--paper); border: .13rem solid var(--plum); border-radius: 50%;
 }
 .timeline li.current::before { background: var(--plum); }
-.date { margin: 0 0 .5rem; }
-.metrics { display: flex; flex-wrap: wrap; gap: 1.2rem var(--gap); margin: 1.35rem 0; }
-.metrics dt { color: var(--plum); font: 400 2.5rem/1 var(--display); }
-.metrics dd { margin: .35rem 0 0; font: 1rem/1.4 var(--sans); }
-.timeline h4 + p { color: var(--plum); font-style: italic; margin: .35rem 0; }
+.timeline li:not(:last-child) > p:last-child { padding-bottom: 2rem; border-bottom: 1px solid var(--line); margin-bottom: .5rem; }
+.date { margin: 0 0 1rem; font: 1rem/1.4 var(--sans); color: #665d63; }
+.timeline h4 + p { color: var(--plum); font-style: italic; margin: .8rem 0 0; }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+.metrics dt { color: var(--plum); font: 500 clamp(3rem, 5vw, 3.75rem)/1 var(--sans); letter-spacing: -.04em; }
+.metrics dd { margin: .45rem 0 0; font: 1rem/1.4 var(--sans); }
 .work h2 + a { margin-bottom: 2rem; }
 .directory,.reading { padding-block: clamp(3rem,6vw,6rem); }
 .directory h1,.reading h1 { font-size: clamp(2.5rem,6vw,5rem); margin-block: 1.25rem; }
