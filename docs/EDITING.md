@@ -1,117 +1,56 @@
-# Editing the portfolio if you know HTML, CSS and JavaScript
+# Editing the portfolio
 
-The browser still receives ordinary HTML, CSS and JavaScript. The one new step is **building**. Previously you edited one `index.html`. Now Python assembles several pages from the same header, footer and content. Running `python build.py` creates the HTML you used to write by hand.
+## Make a visible change in one minute
 
-**Edit the source files below.** You can inspect `dist/index.html` to see the result. Each build replaces the whole `dist/` folder, so changes saved there disappear.
+1. Open the repository folder in VS Code. Find [index.html](../index.html) beside the css and js folders.
+2. Double-click that file in File Explorer to preview it in Brave. You can also use **Open with Live Server** from VS Code. Start Live Server from this repository's root so directory links resolve correctly.
+3. In index.html, search for `View CV`. Replace just those words with `Download résumé` or your preferred label. Keep the link destination intact.
+4. Save and refresh. To adjust the button color, edit the `.button` rule in [portfolio.css](../css/portfolio.css). To change the wave animation, open [portfolio.js](../js/portfolio.js). CSS and JS edits apply across all pages. Use Ctrl+Shift+R if an old stylesheet is still cached.
+5. Review `git diff` before committing. If you only tried the example, undo the label change.
 
-## 1. Find the right file
+The previous version required a separate build before every preview. The full pages now live in the repository. You can inspect, edit and serve them directly. Ignore any old dist folder left from a previous checkout.
 
-Open the repository folder in VS Code. You should see `build.py` at the top level.
+## Find an element
 
-| What you used to edit | Where to edit now | Example |
-| --- | --- | --- |
-| Homepage markup in index.html | [layouts/home.html](../layouts/home.html) | Change the View CV label or move the matrix |
-| Shared markup in index.html | [layouts/page.html](../layouts/page.html) | Change the footer on every page |
-| Text inside headings and paragraphs | [content/profile.json](../content/profile.json) | Edit the introduction or profile URLs |
-| Repeated lists and entries | [content/](../content/) | Edit competencies.json, education.json, credentials.json or experience.json |
-| Project and article content | [projects.json](../content/projects.json) and [articles.json](../content/articles.json) | Add an entry or change its publication flag |
-| CSS rules | [css/portfolio.css](../css/portfolio.css) | Change colors, spacing, borders and mobile layout |
-| Browser effects | [js/portfolio.js](../js/portfolio.js) | Change the waves or section reveals |
-| HTML repeated for each record | [build.py](../build.py) | Change how every credential, project or profile link is rendered |
-
-For routine text, list and style changes you can leave Python alone. See the [content guide](CONTENT_GUIDE.md) for copyable JSON examples and the article walkthrough.
-
-## 2. Follow one element from source to browser
-
-Open [layouts/home.html](../layouts/home.html) and find this line.
-
-```html
-<div class="matrix">$matrix</div>
-```
-
-The dollar sign marks a placeholder. In [build.py](../build.py), search for `def home(`. The loop over `data["competencies"]` reads each category and its items from [competencies.json](../content/competencies.json). It creates an HTML heading and list for each group. Python puts those groups where `$matrix` was. A shortened version of one finished group looks like this.
-
-```html
-<div>
-  <h3>Programming Languages</h3>
-  <ul><li>Python</li><li>SQL</li></ul>
-</div>
-```
-
-Change an item in JSON to change the words. Edit `.matrix h3` in CSS to change the heading appearance. Move the entire matrix div in the homepage template to change its position. Preserve the placeholder when moving it.
-
-The same pattern applies to `$education`, `$credentials` and `$profiles`. The shared page template places the finished page content at `$body`.
-
-## 3. How the latest changes were made
-
-### Remove the competency lines
-
-In `css/portfolio.css`, the standalone `.matrix h3` rule drew a bottom border and added padding. Removing that rule kept the plum uppercase headings from the shared `.label,.date,.matrix h3` rule. The bulleted lists keep their own spacing.
-
-### Remove lines for every qualification
-
-In `build.py`, search for `def qualification(`. Both education and credentials use this function. Each becomes a div with the class `entry`. The shared CSS now uses spacing alone.
-
-```css
-.entry { margin-top: 1.2rem; }
-```
-
-A new record in either JSON file automatically uses the same style. There is no need to add a new CSS rule per record. The separators between major page sections are independent.
-
-### Remove arrows while keeping the links
-
-| Label | Where it comes from |
+| What you want to change | Start here |
 | --- | --- |
-| View CV | layouts/home.html |
-| Back to top | layouts/page.html |
-| Selected work and All projects | build.py, inside home() |
-| Back to Projects and Back to Research & Articles | build.py, inside detail() |
+| Hero layout, About, résumé sections and Selected Work | [index.html](../index.html) |
+| Project directory and individual pages | [projects/](../projects/) and each project's index.html |
+| Color palette, typography and spacing | [css/portfolio.css](../css/portfolio.css) |
+| Large experience numbers and their labels | Search CSS for `.metrics dt` and `.metrics dd` |
+| Timeline, competency matrix and qualifications | Search CSS for `.timeline`, `.matrix` and `.entry` |
+| Section reveals and waves | [js/portfolio.js](../js/portfolio.js) and the inline SVG in the homepage |
+| Repeated records, publishing status, profile links | [content/](../content/) |
+| How repeated HTML is created from records | [scripts/render.mjs](../scripts/render.mjs) |
+| Publication checks, navigation, metadata and sitemap | [scripts/content.mjs](../scripts/content.mjs) and [scripts/sync.mjs](../scripts/sync.mjs) |
 
-Only the link contents changed. For example, the CV button now reads as follows.
+In Brave, right-click an element and choose **Inspect**. Find its class under Elements, then use Ctrl+Shift+F in VS Code to find that class. Exclude dist and node_modules when searching.
 
-```html
-<a class="button" href="$cv">View CV</a>
-```
+## When to use the content files
 
-Keep `href` intact when renaming a link. The old arrow span was removed along with its unused CSS margin.
-
-### Replace GitHub, LinkedIn and Kaggle text with icons
-
-In `build.py`, find the loop over `profile["profiles"].items()`. It reads the existing HTTPS URLs, inserts [github.svg](../layouts/github.svg), [linkedin.svg](../layouts/linkedin.svg) and [kaggle.svg](../layouts/kaggle.svg) inside the corresponding links and preserves each platform name as an accessible label. The SVGs inherit the text color, so the same icons work on the light homepage and dark footer.
-
-- Change a destination in `content/profile.json`. Keep the keys GitHub, LinkedIn and Kaggle. The first two profiles appear in the hero and all profiles appear in the footer.
-- Change the icon size using width and height in the SVG files. Adjust spacing with `.social-icon svg` in CSS.
-- Other profiles keep their text labels. Adding a new icon requires a trusted SVG and an explicit entry in the icon selection in `build.py`.
-
-The GitHub and LinkedIn icons come from Bootstrap Icons 1.11.3 under the [MIT license](../images/bootstrap-icons-license.txt). The site loads no icon library or external font.
-
-## 4. Preview changes on Windows
-
-Open PowerShell in the repository folder. Run each command separately.
+For a shared change, such as a new employer, a new certificate or an article, update the matching JSON file once. See the [content guide](CONTENT_GUIDE.md) for examples. With Node.js 22 or newer, run these commands in the repository folder.
 
 ```powershell
-git status
-python --version
-python build.py
-python -m http.server 8000 --directory dist
-```
-
-Use Python 3.10 or newer. If Windows recognizes `py` instead of `python`, use `py -3` in its place. Visit [localhost:8000](http://localhost:8000/). Keep that terminal running.
-
-1. Save an edit to a source file. For practice, change the View CV wording in `layouts/home.html`.
-2. Open a second terminal in the same folder and run `python build.py` again. Do this after CSS and JavaScript edits too, because the build copies them into `dist/`.
-3. Refresh the browser. If it still shows the previous style, press Ctrl+Shift+R.
-4. In Brave, right-click an element and choose Inspect. Look at its class in Elements and the matching rule in Styles. Use Ctrl+Shift+F in VS Code to search that class or visible label. Exclude `dist/**` from the search.
-5. Undo any practice edit, save and rebuild. Press Ctrl+C in the first terminal to stop the server.
-
-## 5. Check and publish
-
-```powershell
-python -m unittest discover -s tests -v
-git diff
+node scripts/sync.mjs
+node --test tests/site.test.mjs
 git status
 ```
 
-Review both desktop and mobile layouts. Tab to each icon and verify its destination. For intentional changes to the approved competency list or tested labels, update the corresponding expectation in [tests/test_build.py](../tests/test_build.py). The [README](../README.md) covers optional browser tests.
+Refresh the homepage. Check the project directory, the article directory if present, and the sitemap. Include updated pages in your commit. When you withdraw content, the sync tool removes its managed HTML page. Save unrelated edits in Git before syncing.
 
-Commit the changed source files and push your working branch. A push to the branch of an open pull request updates that pull request. The integration branch is `dev`. On release to `main`, GitHub Actions builds the site and uploads `dist/` to GitHub Pages. Local edits and local builds never publish by themselves.
+The first two profile links appear in the hero. All profile links appear in the footer. GitHub, LinkedIn and Kaggle use embedded SVGs from [images/](../images/). The GitHub and LinkedIn icons are Bootstrap Icons 1.11.3 under the [MIT license](../images/bootstrap-icons-license.txt).
+
+## What the HTML comments mean
+
+A comment starting with `sync:` and a matching `end` mark a section linked to structured content. Leave those comments and their short codes in place. They do not appear on the website.
+
+- Ordinary HTML outside the comments stays editable. Change the HTML in each existing page where you want the change. Newly published pages inherit the current homepage shell.
+- A manual edit inside a marked section stays in that page as long as the corresponding generated section stays the same. Prefer JSON for shared facts so all occurrences stay consistent.
+- If you change both, the tool stops and names the conflicting file and section. Save a copy of the manual edit. Put shared wording in JSON, restore just that section's original HTML from Git, then sync again. For changes that should apply to every record, edit the relevant rendering function.
+- If you change the approved competency list, experience numbers or lead project, update the corresponding expectations in [the tests](../tests/site.test.mjs).
+
+## Local preview and public release
+
+Direct file preview supports normal browsing with JavaScript enabled. Use an HTTP preview for clean directory URLs, JavaScript-disabled checks and site-root links. The host handles missing URLs. The project's 404 page is designed for GitHub Pages.
+
+The release workflow stages an explicit set of public files. When adding a new standalone asset directly in HTML, include its path in the assets set in scripts/sync.mjs. Published project covers and social images are included automatically. Use [the README](../README.md) for deployment and browser checks.

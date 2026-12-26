@@ -36,3 +36,14 @@ function drawWaves() {
 
 revealSections();
 drawWaves();
+
+// A local file browser needs explicit filenames for directory links.
+if (location.protocol === "file:") {
+  const root = new URL("../", document.currentScript.src);
+  for (const link of document.querySelectorAll('a[href^="/"]')) {
+    const path = link.getAttribute("href").slice(1);
+    const target = new URL(path || ".", root);
+    if (target.pathname.endsWith("/")) target.pathname += "index.html";
+    link.href = target.href;
+  }
+}

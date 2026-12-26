@@ -1,6 +1,6 @@
 # Editing the portfolio
 
-Edit UTF-8 JSON in `content/`. The examples below live only in this guide. Append objects inside the relevant array, separating records with commas. Use double quotes, no comments or trailing commas. Run the tests and rebuild as described in the [README](../README.md). Review the generated pages over HTTP.
+Edit UTF-8 JSON in `content/`. The examples below live only in this guide. Append objects inside the relevant array, separating records with commas. Use double quotes, no comments or trailing commas. After JSON edits run `node scripts/sync.mjs` and open the root index.html. Direct HTML, CSS and browser JavaScript edits need only a refresh.
 
 ## Profile and résumé
 
@@ -59,15 +59,15 @@ Use `projects.json` for both categories. The academic example shows all required
 ]
 ```
 
-Supply the referenced cover file or remove cover, alt and caption before building. Only published projects appear under /projects/. Featured projects also appear on the homepage, with the first in a wider layout. An optional integer order sorts ascending, default zero, with ties retaining file order. The Philippine REIT Dashboard leads Selected Work because it has `"order": -1`. A demo URL on the lead project adds a direct link from the homepage. Update the lead project test if you change this choice.
+Supply the referenced cover file or remove cover, alt and caption before syncing. Only published projects appear under /projects/. Featured projects also appear on the homepage, with the first in a wider layout. An optional integer order sorts ascending, default zero, with ties retaining file order. The Philippine REIT Dashboard leads Selected Work because it has `"order": -1`. A demo URL on the lead project adds a direct link from the homepage. Update the lead project test if you change this choice.
 
 ## How to publish your first article
 
-**Research & Articles** appears automatically when at least one article has `"published": true` at build time. It links to the article directory. You author articles in [content/articles.json](../content/articles.json). There is no web editor or separate navigation setting.
+**Research & Articles** appears automatically when at least one article has `"published": true` after synchronization. It links to the article directory. You author articles in [content/articles.json](../content/articles.json). There is no web editor or separate navigation setting.
 
 ### 1. Open the repository
 
-Open the folder containing `build.py` in VS Code. In its PowerShell terminal, run `git status` and check the branch. While PR #12 is open, use `feature/portfolio-content-architecture` to preview this version. Once the feature is in `dev`, start new article branches from an updated `dev`. Use Python 3.10 or newer. If Windows uses the Python launcher, substitute `py -3` for `python` below.
+Open the folder containing the root `index.html` in VS Code. Check your branch with `git status` in the PowerShell terminal. For the JSON publishing workflow use Node.js 22 or newer. Run `node --version` to check it.
 
 ### 2. Write a draft
 
@@ -97,21 +97,20 @@ Save as UTF-8. Keep private drafts outside Git. **This repository is public** an
 Temporarily set `"published": true` on the article and save. Use the boolean without quotation marks. Run each command from the repository root and stop if any check fails.
 
 ```powershell
-python -m json.tool content/articles.json
-python -m unittest discover -s tests -v
-python build.py
-python -m http.server 8000 --directory dist
+node scripts/sync.mjs
+node --test tests/site.test.mjs
 ```
 
-Open [the homepage](http://localhost:8000/) and select **Research & Articles**. Check [the directory](http://localhost:8000/articles/) and open the title. The example leads to [the article](http://localhost:8000/articles/weighted-means/). Substitute your slug for `weighted-means`. Check both URLs in [the sitemap](http://localhost:8000/sitemap.xml). After edits, rerun `python build.py` in a second terminal and refresh the page. Press Ctrl+C in the server terminal to stop it.
+Open the root `index.html` in Brave and select **Research & Articles**. Open the title and check the example page in `articles/weighted-means/index.html`. Replace weighted-means with your chosen slug. Confirm both public routes appear in `sitemap.xml`. Rerun `node scripts/sync.mjs` after further JSON edits.
 
 ### 4. Publish or keep drafting
 
-For a draft, restore `"published": false`, save and rebuild. For publication, leave it true, remove any sample content and rerun the checks above. Review the diff and commit only the intended source files. For a text-only article on your working branch, run the following.
+For a draft, restore `"published": false`, save and sync again. For publication, leave it true, remove any sample content and rerun the checks above. Review the diff and include the new article, updated navigation on existing pages and sitemap. For a text-only article on your working branch, run the following.
 
 ```powershell
-git diff -- content/articles.json
-git add content/articles.json
+git status
+git diff
+git add content/articles.json index.html projects/ articles/ 404.html sitemap.xml
 git commit -m "Publish weighted means article"
 git push -u origin HEAD
 ```
@@ -120,7 +119,7 @@ Use a commit message matching your article. Include any new image files if neede
 
 ### 5. Update or unpublish
 
-Edit the same record to preserve its URL. Optionally add `modified` on or after the publication date. To withdraw it, set `published` to false and repeat the build and release steps. With zero published articles, the directory and navigation link disappear. If the tab is missing locally, check the flag, branch and build output, then confirm the server is serving `dist/`.
+Edit the same record to preserve its URL. Optionally add `modified` on or after the publication date. To withdraw it, set `published` to false and repeat the sync and release steps. With zero published articles, the directory and navigation link disappear. If the tab is missing locally, check the flag and branch, rerun the sync command and open the root index.html.
 
 ## Optional article fields
 
@@ -141,6 +140,6 @@ Add `modified`, `tags`, `order`, cover and SEO fields, sections or blocks to the
 
 **Case studies** use the optional sections object in reading order. Supported headings are Executive Overview, Problem Statement, Data Sources and Assumptions, Research Objectives, Methodology, Mathematical or Statistical Framework, System Architecture, Implementation, Results and Evaluation, Individual Contributions, Limitations, Future Improvements, References and Supporting Resources. Blank sections disappear. Use plain text with double newlines between paragraphs. Markup is escaped. Optional blocks follow the sections. Each needs a caption and one of code, Unicode formula or a rectangular table of strings with a header row. Use a cover with a caption for a figure.
 
-**Images and SEO** use local paths under images/ without a leading slash. Prefer optimized 3:2 WebP covers around 1000 pixels wide with accurate alt text. JPG and PNG are also supported. Use an approximately 1200 × 630 social image or leave social out for images/share.jpg. The build creates canonical links, social tags, structured data, robots.txt and the sitemap. Give every page a distinct title and description. Check the homepage title and share graphic when changing the profile.
+**Images and SEO** use local paths under images/ without a leading slash. Prefer optimized 3:2 WebP covers around 1000 pixels wide with accurate alt text. JPG and PNG are also supported. Use an approximately 1200 × 630 social image or leave social out for images/share.jpg. The sync script creates canonical links, social tags, structured data, robots.txt and the sitemap. Give every page a distinct title and description. Check the homepage title and share graphic when changing the profile.
 
-**Troubleshooting** Check JSON punctuation, duplicate IDs or slugs, calendar dates, filename case and image paths on build failure. For a missing page, check the publication flag, rebuild and serve dist at the domain root. If an upload fails, inspect the Pages workflow test and build logs before retrying. Never switch the upload path to the repository root.
+**Troubleshooting** Check JSON punctuation, duplicate IDs or slugs, calendar dates, filename case and image paths on sync failure. For a missing page, check the publication flag, sync and serve the repository root. If an upload fails, inspect the Pages workflow test and build logs before retrying. Never switch the upload path to the repository root.
