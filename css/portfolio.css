@@ -111,7 +111,9 @@ footer nav a:hover { color: inherit; }
 }
 .timeline li.current::before { background: var(--plum); }
 .date { margin: 0 0 .5rem; }
-.timeline strong { color: var(--plum); }
+.metrics { display: flex; flex-wrap: wrap; gap: 1.2rem var(--gap); margin: 1.35rem 0; }
+.metrics dt { color: var(--plum); font: 400 2.5rem/1 var(--display); }
+.metrics dd { margin: .35rem 0 0; font: 1rem/1.4 var(--sans); }
 .timeline h4 + p { color: var(--plum); font-style: italic; margin: .35rem 0; }
 .work h2 + a { margin-bottom: 2rem; }
 .directory,.reading { padding-block: clamp(3rem,6vw,6rem); }

@@ -60,6 +60,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Pages, directory=str(root))) 
                 if route == "/":
                     assert page.locator(".matrix h3,.entry").evaluate_all(
                         "els => els.every(e => getComputedStyle(e).borderBlockWidth === '0px')")
+                    assert page.locator(".metrics dt").evaluate_all(
+                        "els => els.every(e => e.getBoundingClientRect().bottom <= e.nextElementSibling.getBoundingClientRect().top)")
                     cols = page.locator(".matrix").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
                     assert cols == (4 if width >= 1024 else 2 if width >= 576 else 1)
                     if js:

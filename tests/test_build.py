@@ -76,10 +76,14 @@ class Site(unittest.TestCase):
         self.assertNotIn("skills-track", html)
         self.assertNotIn("scrollSkills", (self.out / "js/portfolio.js").read_text(encoding="utf8"))
         self.assertEqual(html.count("15+"), 1)
-        for result in ("15+ business intelligence dashboards", "6 ISO-related procedures",
-                       "20% faster completion of deliverables"):
-            self.assertIn(f"<strong>{result}</strong>", html)
-        self.assertIn("Together, these initiatives led to <strong>20%", html)
+        for value, label in (("15+", "business intelligence dashboards"),
+                             ("6", "ISO-related procedures automated"),
+                             ("20%", "faster completion of deliverables")):
+            self.assertIn(f"<dt>{value}</dt><dd>{label}</dd>", html)
+        for job in self.data["experience"]:
+            if job.get("metrics"):
+                self.assertLess(html.index(f'<dt>{job["metrics"][0]["value"]}</dt>'),
+                                html.index(job["description"]))
         reit = next(row for row in self.data["projects"] if row["id"] == "reit")
         self.assertIn('<article class="feature" id="reit">', html)
         self.assertIn(f'href="{reit["demo"]}"', html)
@@ -89,9 +93,11 @@ class Site(unittest.TestCase):
         self.assertLess(html.index("AIBI Global"), html.index("Greenergy Development Corp."))
 
     def test_experience_text_is_escaped(self):
-        self.data["experience"][0]["description"] = "**5 < 10** <script>alert(1)</script>"
+        job = self.data["experience"][0]
+        job["description"] = "<script>alert(1)</script>"
+        job["metrics"] = [{"value": "<5", "label": "QA & <review>"}]
         html = self.render()
-        self.assertIn("<strong>5 &lt; 10</strong>", html)
+        self.assertIn("<dt>&lt;5</dt><dd>QA &amp; &lt;review&gt;</dd>", html)
         self.assertNotIn("<script>alert", html)
 
     def test_growth(self):
@@ -102,6 +108,7 @@ class Site(unittest.TestCase):
         self.assertIn("March 2030</time> – Present", html)
         self.assertLess(html.index("Later role"), html.index("AIBI Global"))
         self.assertIn("Another degree", html)
+        self.assertNotIn("metrics", html.split("Later role")[1].split("</li>")[0])
 
     def test_publication(self):
         project = dict(id="new", slug="minimal", title="Minimal", category="Personal",
@@ -136,6 +143,7 @@ class Site(unittest.TestCase):
 
     def test_invalid_content(self):
         for group, key, value in [
+            ("experience", "metrics", [{"value": "6"}]), ("experience", "metrics", "6"),
             ("experience", "end", "2010-01"), ("experience", "start", "2024-13"),
             ("education", "id", "aibi"), ("projects", "title", " "),
             ("projects", "slug", "philippine-reit-dashboard"), ("projects", "slug", "../escape"),

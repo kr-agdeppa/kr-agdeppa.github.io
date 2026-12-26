@@ -14,7 +14,9 @@ Every record except competencies needs a unique lowercase hyphenated ID. Use mon
 {"id":"example-role","position":"Example position","employer":"Example organization","start":"2020-03","end":"2022-04","description":"Describe a verified result and its scope.","order":1}
 ```
 
-Wrap a verified figure and its unit in double asterisks within the job description, for example `Automated **6 ISO-related procedures**.` Only experience descriptions support this emphasis. The renderer escapes HTML. Keep the context of combined outcomes in the same paragraph.
+To show results above the description, add an optional `metrics` array to the role. Each value appears on its own line with the label directly below. Use strings for both fields so units and symbols like `15+` or `20%` stay intact. Omit the array for roles without figures.
+
+For example, add `"metrics": [{"value": "15+", "label": "business intelligence dashboards"}],` immediately before `"description"` in the same object. Keep the description in plain text and explain what contributed to each result.
 
 **Education** goes in `education.json`. Only id, qualification and institution are required. Distinction, dates and verification are optional.
 

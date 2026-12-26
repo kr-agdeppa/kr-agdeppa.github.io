@@ -66,6 +66,13 @@ def validate(data):
                     if not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", value) or value in used:
                         raise ValueError(f"Invalid or duplicate {key}: {value}")
                     used.add(value)
+            if group == "experience" and "metrics" in row:
+                if not isinstance(row["metrics"], list):
+                    raise ValueError("Expected a list of experience metrics")
+                for metric in row["metrics"]:
+                    if not isinstance(metric, dict):
+                        raise ValueError("Expected an experience metric with a value and label")
+                    require(metric, "value label")
             if group == "competencies" and (not isinstance(row.get("items"), list)
                     or not row["items"] or not all(isinstance(x, str) and x.strip() for x in row["items"])):
                 raise ValueError("Empty competency category")
@@ -121,10 +128,13 @@ def stamp(value):
 def job(row):
     current = "" if row.get("end") else ' class="current"'
     end = stamp(row["end"]) if not current else "Present"
-    description = re.sub(r"\*\*([^*<\n]+)\*\*", r"<strong>\1</strong>", paragraphs(row["description"]))
+    metrics = "".join(f'<div><dt>{esc(m["value"])}</dt><dd>{esc(m["label"])}</dd></div>'
+                      for m in row.get("metrics", []))
+    if metrics:
+        metrics = f'<dl class="metrics">{metrics}</dl>'
     return (f'<li{current}><p class="date">{stamp(row["start"])} – {end}</p>'
             f'<h4>{esc(row["position"])}</h4><p>{esc(row["employer"])}</p>'
-            f'{description}</li>')
+            f'{metrics}{paragraphs(row["description"])}</li>')
 
 
 def qualification(row):
