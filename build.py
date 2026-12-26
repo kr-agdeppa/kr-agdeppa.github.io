@@ -3,6 +3,7 @@ import json
 import re
 import shutil
 from datetime import date
+from hashlib import sha256
 from html import escape as esc
 from pathlib import Path
 from string import Template
@@ -255,6 +256,7 @@ def build(data, out=Path("dist")):
         else:
             profiles.append(f'<a href="{external(url)}">{esc(label)}</a>')
     layout = Template(Path("layouts/page.html").read_text(encoding="utf8"))
+    css_version = sha256(Path("css/portfolio.css").read_bytes()).hexdigest()[:12]
     files = {"images/bootstrap-icons-license.txt", "images/xing.png", "apple-touch-icon.png", "images/share.jpg", "images/kristian-agdeppa.webp",
              "css/portfolio.css", "js/portfolio.js", CV[1:]}
     pages = {}
@@ -282,7 +284,7 @@ def build(data, out=Path("dist")):
         structured = {"@context": "https://schema.org", "url": url, "name": title,
                       "description": description, **schema}
         pages[path] = layout.substitute(
-            nav="".join(links), title=esc(title), description=esc(description), url=url,
+            css_version=css_version, nav="".join(links), title=esc(title), description=esc(description), url=url,
             canonical=canonical, image=BASE + "/" + social, body=body, name=esc(name),
             kind="article" if schema["@type"] == "Article" else "website",
             schema=json.dumps(structured).replace("<", "\\u003c"),

@@ -2,6 +2,7 @@ import json
 import re
 import tempfile
 import unittest
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -22,6 +23,7 @@ class Site(unittest.TestCase):
 
     def test_links_and_metadata(self):
         self.render()
+        css_version = sha256((self.out / "css/portfolio.css").read_bytes()).hexdigest()[:12]
         urls = set()
         titles, descriptions = set(), set()
         for page in self.out.rglob("*.html"):
@@ -29,6 +31,7 @@ class Site(unittest.TestCase):
             path = "/" + str(page.relative_to(self.out)).removesuffix("index.html")
             schema = json.loads(re.search(r'ld\+json">(.*?)</script>', source)[1])
             self.assertEqual(schema["url"], BASE + path)
+            self.assertIn(f'rel="stylesheet" href="/css/portfolio.css?v={css_version}"', source)
             self.assertEqual(source.count("<h1"), 1)
             self.assertNotRegex(source, '<a class="(?:button|text-link)"[^>]*>[^<]*[←↑→↓]')
             if path == "/404.html":

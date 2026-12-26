@@ -61,7 +61,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Pages, directory=str(root))) 
                     assert page.locator(".matrix h3,.entry").evaluate_all(
                         "els => els.every(e => getComputedStyle(e).borderBlockWidth === '0px')")
                     assert page.locator(".metrics dt").evaluate_all(
-                        "els => els.every(e => e.getBoundingClientRect().bottom <= e.nextElementSibling.getBoundingClientRect().top)")
+                        """els => els.every(e => {
+                            const number = e.getBoundingClientRect()
+                            const label = e.nextElementSibling.getBoundingClientRect()
+                            return number.bottom <= label.top && number.left === label.left
+                                && parseFloat(getComputedStyle(e).fontSize) > parseFloat(getComputedStyle(e.nextElementSibling).fontSize)
+                        })""")
                     for metrics in page.locator(".metrics:has(> div:nth-child(2))").all():
                         first, second = metrics.locator("dt").evaluate_all(
                             "els => els.slice(0, 2).map(e => e.getBoundingClientRect())")
