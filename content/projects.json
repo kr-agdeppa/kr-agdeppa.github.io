@@ -1,0 +1,59 @@
+[
+  {
+    "id": "uti",
+    "slug": "uti-diagnosis-classification",
+    "title": "UTI Diagnosis Classification",
+    "category": "Academic",
+    "discipline": "Bioinformatics / Machine learning",
+    "summary": "How often does a classifier miss an infection or raise a false alarm? This academic study examines those errors in urinalysis records.",
+    "description": "Kristian designed the study methodology and system architecture, built a pipeline to retrieve and validate records, and used Optuna to tune the models in a hybrid voting ensemble. The study does not establish clinical validity.",
+    "cover": "images/portfolio/uti-pic-work.webp",
+    "alt": "Laboratory test tubes in a rack",
+    "published": true,
+    "featured": true,
+    "repository": "https://github.com/kr-agdeppa/UTI-Diagnosis-Classification"
+  },
+  {
+    "id": "reit",
+    "order": -1,
+    "slug": "philippine-reit-dashboard",
+    "title": "Philippine REIT Dashboard",
+    "category": "Personal",
+    "discipline": "Finance / Data visualization",
+    "summary": "Compare dividend payments with the revenue and property performance of Philippine real estate investment trusts.",
+    "description": "The dashboard brings company reports and market data together in Google Sheets and Tableau. Annual and quarterly views track revenue, dividends, EBITDA margins and gross leasable area.",
+    "cover": "images/portfolio/robinsons-work.webp",
+    "alt": "Illuminated retail complex at dusk",
+    "published": true,
+    "featured": true,
+    "demo": "https://public.tableau.com/app/profile/kristian.agdeppa/viz/PHRealEstateInvestmentTrust/Summary"
+  },
+  {
+    "id": "baybayin",
+    "slug": "baybayin-character-recognition",
+    "title": "Baybayin Character Recognition",
+    "category": "Academic",
+    "discipline": "Computer vision",
+    "summary": "A convolutional neural network learns to recognize handwritten characters in the Baybayin script.",
+    "description": "The team converted handwriting samples to grayscale, tuned the network with Optuna and evaluated it on samples set aside before training.",
+    "cover": "images/portfolio/baybayin-work.webp",
+    "alt": "Handwriting on an aged manuscript",
+    "published": true,
+    "featured": true,
+    "repository": "https://github.com/kr-agdeppa/Baybayin-Character-Recognition"
+  },
+  {
+    "id": "adware",
+    "slug": "android-adware-classification",
+    "title": "Android Adware Classification",
+    "category": "Academic",
+    "discipline": "Cybersecurity",
+    "summary": "Can patterns in network traffic help distinguish Android adware from other mobile applications?",
+    "description": "The project frames detection as a classification problem. It examines network flows using attributes such as protocol and the time between the first and last packets.",
+    "cover": "images/portfolio/adware-work.webp",
+    "alt": "Close-up of source code",
+    "published": true,
+    "featured": true,
+    "repository": "https://github.com/kr-agdeppa/Adware-Classification"
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "aibi",
+    "position": "Data Analyst",
+    "employer": "AIBI Global",
+    "start": "2025-10",
+    "description": "Developed and supported dashboards for AI-enabled analytics products that help trading teams monitor profitability, analyze trading behavior and detect potential platform abuse. Tested dashboards before client delivery and standardized operating procedures and wiki documentation.",
+    "metrics": [
+      {
+        "value": "15+",
+        "label": "Business intelligence dashboards"
+      }
+    ]
+  },
+  {
+    "id": "greenergy",
+    "position": "Business Analyst",
+    "employer": "Greenergy Development Corp.",
+    "start": "2024-07",
+    "end": "2025-07",
+    "description": "Automated Finance and Procurement workflows and built dashboards to track departmental targets. Together, these changes helped teams monitor progress and complete deliverables faster.",
+    "metrics": [
+      {
+        "value": "6",
+        "label": "ISO-related procedures automated"
+      },
+      {
+        "value": "20%",
+        "label": "Faster completion of deliverables"
+      }
+    ]
+  }
+]

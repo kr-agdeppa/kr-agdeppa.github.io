@@ -1,0 +1,36 @@
+[
+  {
+    "category": "Mathematics",
+    "items": [
+      "Statistical Analysis",
+      "Probability",
+      "Exploratory Data Analysis",
+      "Machine Learning"
+    ]
+  },
+  {
+    "category": "Programming Languages",
+    "items": [
+      "Python",
+      "SQL"
+    ]
+  },
+  {
+    "category": "Business Intelligence",
+    "items": [
+      "Power BI",
+      "Metabase",
+      "Tableau",
+      "Google Sheets"
+    ]
+  },
+  {
+    "category": "Development",
+    "items": [
+      "Git",
+      "VS Code",
+      "Codex",
+      "Claude"
+    ]
+  }
+]
