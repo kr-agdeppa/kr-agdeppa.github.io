@@ -2335,6 +2335,21 @@ label>input[type="radio"] {
 }
 
 
+h3.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h3.label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.25;
+}
+
+
 /* ------------------------------------------------------------------- 
  * ## style placeholder text
  * ------------------------------------------------------------------- */
