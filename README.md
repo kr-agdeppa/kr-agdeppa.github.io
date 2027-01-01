@@ -1,4 +1,4 @@
-# Kristian Roger Agdeppa · Portfolio
+# Portfolio
 
 Open [index.html](index.html) directly in a browser or serve the repository root with VS Code Live Server. Edit HTML, [CSS](css/portfolio.css) or [JavaScript](js/portfolio.js), save and refresh. No installation, server process or compilation is required for a direct preview.
 
